@@ -32,7 +32,7 @@ STRIPE_SECRET_KEY = "sk_test_51Rwoy50yuwpNbRBzNeFlGiV7J3LTEVKsPY3jZ45gsbSaHwGoXc
 DEBUG = True
 
 # ALLOWED_HOSTS = ['smswithdjango.herokuapp.com']
-ALLOWED_HOSTS = ['127.0.0.1']  # Not recommended but useful in dev mode
+ALLOWED_HOSTS = ['*']  # Not recommended but useful in dev mode
 
 
 # Application definition
