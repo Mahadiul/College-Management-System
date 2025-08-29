@@ -1,0 +1,247 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+{% block content %}
+<!-- ===== Custom CSS for Blood-Red Gradient Theme ===== -->
+<style>
+/* ----------------------------
+   LIGHT LAVENDER + PURPLE THEME
+----------------------------- */
+
+/* Body Background & Text */
+body {
+    background: linear-gradient(135deg, #f3e6fc, #e2d3fa, #d5b9f7); /* light lavender to purple */
+    color: #2e0d47; /* deep purple text */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Card Styling */
+.card-dark {
+    background: linear-gradient(
+        145deg,
+        rgba(213, 185, 247, 0.4), /* lavender with 40% opacity */
+        rgba(197, 174, 245, 0.4)  /* light purple with 40% opacity */
+    );
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(46,13,71,0.2); /* soft purple shadow */
+    color: #2e0d47; /* deep purple text */
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-dark:hover {
+    transform: scale(1.01);
+}
+
+/* Card Header */
+.card-dark .card-header {
+    background: linear-gradient(to right, #b9a0f5, #7f55d1);
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    text-align: center;
+    padding: 15px;
+}
+
+.card-dark .card-title {
+    font-size: 1.5rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #2e0d47; /* deep purple */
+    text-transform: uppercase;
+}
+
+/* Form Styling */
+form {
+    padding: 20px;
+}
+
+form input, 
+form select, 
+form textarea {
+    border: 1px solid #9b70d1; /* purple border */
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+    background: #ede0f8; /* light lavender background */
+    color: #2e0d47; /* deep purple text */
+}
+
+form input:focus, 
+form select:focus, 
+form textarea:focus {
+    outline: none;
+    border: 0.6px solid #7f55d1; /* purple focus border */
+    box-shadow: 0 0 10px rgba(127,85,209,0.5); /* soft purple glow */
+    background: #e6d7fb; /* lighter lavender focus */
+}
+
+/* Button Styling */
+button, 
+input[type="submit"] {
+    background: linear-gradient(135deg, #b9a0f5, #7f55d1); /* purple gradient */
+    border: none;
+    border-radius: 12px;
+    color: #fdf5f6; /* light text for contrast */
+    font-size: 1rem;
+    padding: 12px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(46,13,71,0.4);
+}
+
+
+
+/* Messages Styling */
+.alert {
+    border-radius: 12px;
+    font-weight: normal;
+    color: #2e0d47; /* deep purple text */
+}
+
+.alert-success {
+    background: #e6d7fb; /* light lavender */
+    border: 1px solid #b9a0f5;
+    color: #2e0d47; /* deep purple */
+}
+
+.alert-danger {
+    background: #d5b9f7; /* light purple */
+    border: 1px solid #7f55d1;
+    color: #2e0d47; /* deep purple */
+}
+</style>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                    <form method="POST">
+                        {% csrf_token %}
+                <div class="card card-dark">
+                    <div class="card-header">
+                        <h3 class="card-title">{{page_title}}</h3>
+                    </div>
+
+       
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <div class="card-body">
+
+
+                     
+
+                 {{ form }}
+
+                    </div>
+                    <!-- /.card-body -->
+
+                    <div class="card-footer">
+                        <button type="submit" id='update_result' class="btn btn-primary btn-block">Update Result</button>
+               
+                    </div>
+                </form>
+                </div>
+                <!-- /.card -->
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
+
+
+{% block custom_js %}
+<script>
+    $(document).ready(function () {
+        $("#id_subject").change(function () {
+            fetchStudents();
+            });
+            $("#id_session_year").change(function () {
+                fetchStudents();
+                });
+   $("#id_student").change(function () {
+    fetch_student_result();
+                });
+                $("#id_exam").hide()
+                $("#id_test").hide()
+                $("#update_result").hide()
+                $('label[for="id_test"]').hide();
+                $('label[for="id_exam"]').hide();
+        function fetchStudents(){
+            var subject = $("#id_subject").val()
+            var session = $("#id_session_year").val()
+            $("#id_student").html(null)
+            if (session.length  == 0 || subject.length == 0 || session < 1 || subject < 1){
+                return false;
+            }
+            $.ajax({
+                url: "{% url 'get_students' %}",
+                type: 'POST',
+                data: {
+                    subject: subject,
+                    session:session
+                }
+            }).done(function (response) {
+                var json_data = JSON.parse(response)
+                if (json_data.length < 1) {
+                    alert("No data to display")
+                } else {
+                    var div_data = "<option>Select Student</option>"
+
+                    for (key in json_data) {
+                        div_data += "<option value='" + json_data[key]['id'] + "'>" + json_data[key]['name'] + " </option>"
+                    }
+             
+                    $("#id_student").html(div_data)
+                }
+            }).fail(function (response) {
+                alert("Error in fetching students")
+            })
+               }
+
+               function fetch_student_result(){
+                var student = $("#id_student").val()
+                var subject = $("#id_subject").val()
+                $("#id_test").val(null)
+                $("#id_exam").val(null)
+                $("#id_exam").hide()
+                $("#update_result").hide()
+                $("#id_test").hide()
+                $('label[for="id_test"]').hide();
+                $('label[for="id_exam"]').hide();
+                if (student.length  == 0 || subject.length == 0 || student < 1 || subject < 1){
+                    return false;
+                }
+                $.ajax({
+                    url: "{% url 'fetch_student_result' %}",
+                    type: 'POST',
+                    data: {
+                        subject: subject,
+                        student:student
+                    }
+                }).done(function (response) {
+                    if (response == 'False') {
+                        alert("No data to display")
+                    } else {
+                        var json_data = JSON.parse(response)
+                        
+                            $("#id_test").val(json_data['test'])
+                            $("#id_exam").val(json_data['exam'])
+                            $("#id_exam").show()
+                            $("#id_test").show()
+                            $("#update_result").show()
+                            $('label[for="id_test"]').show();
+                            $('label[for="id_exam"]').show();
+
+                    }
+                }).fail(function (response) {
+                    alert("Error in fetching students")
+                })
+               }
+
+    })
+</script>
+{% endblock custom_js %}

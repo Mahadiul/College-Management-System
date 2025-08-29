@@ -1,0 +1,166 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+
+{% block content %}
+<style>
+/* ----------------------------
+   LIGHT LAVENDER + PURPLE THEME
+----------------------------- */
+
+/* Body Background & Text */
+body {
+    background: linear-gradient(135deg, #f3e6fc, #e2d3fa, #d5b9f7); /* light lavender to purple */
+    color: #2e0d47; /* deep purple text */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Card Styling */
+.card-dark {
+    background: linear-gradient(
+        145deg,
+        rgba(213, 185, 247, 0.4), /* lavender with 40% opacity */
+        rgba(197, 174, 245, 0.4)  /* light purple with 40% opacity */
+    );
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(46,13,71,0.2); /* soft purple shadow */
+    color: #2e0d47; /* deep purple text */
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-dark:hover {
+    transform: scale(1.01);
+}
+
+/* Card Header */
+.card-dark .card-header {
+    background: linear-gradient(to right, #b9a0f5, #7f55d1);
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    text-align: center;
+    padding: 15px;
+}
+
+.card-dark .card-title {
+    font-size: 1.5rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #2e0d47; /* deep purple */
+    text-transform: uppercase;
+}
+
+/* Form Styling */
+form {
+    padding: 20px;
+}
+
+form input, 
+form select, 
+form textarea {
+    border: 1px solid #9b70d1; /* purple border */
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+    background: #ede0f8; /* light lavender background */
+    color: #2e0d47; /* deep purple text */
+}
+
+form input:focus, 
+form select:focus, 
+form textarea:focus {
+    outline: none;
+    border: 0.6px solid #7f55d1; /* purple focus border */
+    box-shadow: 0 0 10px rgba(127,85,209,0.5); /* soft purple glow */
+    background: #e6d7fb; /* lighter lavender focus */
+}
+
+/* Button Styling */
+button, 
+input[type="submit"] {
+    background: linear-gradient(135deg, #b9a0f5, #7f55d1); /* purple gradient */
+    border: none;
+    border-radius: 12px;
+    color: #fdf5f6; /* light text for contrast */
+    font-size: 1rem;
+    padding: 12px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(46,13,71,0.4);
+}
+
+
+
+/* Messages Styling */
+.alert {
+    border-radius: 12px;
+    font-weight: normal;
+    color: #2e0d47; /* deep purple text */
+}
+
+.alert-success {
+    background: #e6d7fb; /* light lavender */
+    border: 1px solid #b9a0f5;
+    color: #2e0d47; /* deep purple */
+}
+
+.alert-danger {
+    background: #d5b9f7; /* light purple */
+    border: 1px solid #7f55d1;
+    color: #2e0d47; /* deep purple */
+}
+</style>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-dark">
+                    <div class="card-header">
+                        <h3 class="card-title">{{page_title}}</h3>
+                    </div>
+
+                    {% include "main_app/form_template.html" with messages=messages  form=form button_text="Apply For Leave"%}
+                </div>
+                <!-- /.card -->
+<div class="card card-dark">
+    <div class="card-header"><h3 class="card-title">Leave History</h3></div>
+   <div class="table">
+
+       <table class="table table-bordered">
+           <tr>
+               <th>ID</th>
+               <th>Date</th>
+               <th>Message</th>
+                <th>Status</th>
+        </tr>
+        {% for leave in leave_history %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{leave.date}}</td>
+              <td>{{leave.message}}</td>
+              <td>
+                  
+                  {% if leave.status == 0 %}
+                  <span class="badge badge-warning">Pending</span>
+                  {% elif leave.status == 1 %}
+                  <span class="badge badge-success">Accepted</span>
+                  
+                    {% else %}
+                    <span class="badge badge-danger">Rejected</span>
+                    
+                    {% endif %}
+                    
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,53 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}Payment{% endblock page_title %}
+
+{% block content %}
+<style>
+  .payment-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .payment-container h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 15px;
+  }
+
+  .payment-container p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+  }
+
+  .payment-btn {
+    background-color: #7c3eefff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .payment-btn:hover {
+    background-color: #0056b3;
+    color: white;
+  }
+</style>
+
+<div class="payment-container">
+    <h1>Pay for Your Courses</h1>
+    <p>Complete your payment securely and get access to all your enrolled courses.</p>
+    <a href="{% url 'checkout_session' %}" class="payment-btn">Proceed to Pay</a>
+</div>
+{% endblock %}

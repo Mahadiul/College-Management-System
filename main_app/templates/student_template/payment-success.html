@@ -1,0 +1,109 @@
+{% block content %}
+<style>
+/* ------- Payment Success Page Styling ------- */
+body {
+  background: radial-gradient(circle at top left, #f8f5fc, #e9ddfa, #dfd0f6ff);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Center container */
+.success-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+/* Card */
+.success-card {
+  background: #f3e9fc;
+  border: 1px solid #c9a6f7;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 20px rgba(127, 85, 209, 0.2);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Success icon */
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+}
+
+/* Title */
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3a0a64;
+  margin-bottom: 1rem;
+}
+
+/* Message */
+.success-message {
+  font-size: 1.1rem;
+  color: #6a4ba3;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Button */
+.success-btn {
+  background-color: #7f55d1;
+  color: white;
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.success-btn:hover {
+  background-color: #5a32a8;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="success-container">
+  <div class="success-card">
+    <!-- Success Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#3a0a64" class="success-icon bi bi-check-circle-fill" viewBox="0 0 16 16">
+      <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03l-3.47-3.47a.75.75 0 1 1 1.06-1.06L7 9.44l4.47-4.47a.75.75 0 0 1 1.06 1.06L7 11.06l-.03-.03z"/>
+    </svg>
+
+    <!-- Title -->
+    <h1 class="success-title">Payment Successful!</h1>
+
+    <!-- Message -->
+    <p class="success-message">
+      Your payment has been successfully confirmed. <br>
+      Thank you for enrolling in your course 🎉
+    </p>
+
+    <!-- Button -->
+    <a href="{% url 'student_home' %}" class="success-btn">
+      Back to Dashboard
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+

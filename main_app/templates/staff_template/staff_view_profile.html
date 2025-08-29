@@ -1,0 +1,254 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+
+{% block content %}
+<style>
+:root {
+    --primary: #a919e2ff;   /* Medium Purple */
+    --secondary: #ca83e8ff; /* Deep Purple */
+    --success: #9b59b6;   /* Lighter Lavender Purple */
+    --light: #f4f0fa;     /* Light Lavender */
+    --dark: #2c003e;      /* Deep Purple Text */
+    --gray: #7d6599;      /* Muted Lavender Gray */
+    --card-shadow: 0 8px 20px rgba(108, 52, 131, 0.15);
+    --transition: all 0.3s ease;
+}
+
+.content {
+    background: linear-gradient(135deg, #f8f5fc 0%, #ebe5f3ff 100%);
+    padding: 30px 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    box-sizing: border-box;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+    box-sizing: border-box;
+}
+
+.col-md-8 {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .col-md-8 {
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+}
+
+/* Card styling */
+.card-dark {
+    background: #e8dbf6ff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    box-sizing: border-box;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--dark);
+}
+
+.card-dark:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(108, 52, 131, 0.25);
+}
+
+.card-header {
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    border-radius: 12px 12px 0 0 !important;
+    padding: 15px 20px;
+    border-bottom: none;
+    box-sizing: border-box;
+}
+
+.card-title {
+    font-weight: 600;
+    color: white;
+    font-size: 1.5rem;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(44, 0, 62, 0.3);
+}
+
+.card-body {
+    flex: 1 1 auto;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    color: var(--dark);
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.form-control {
+    border: 1px solid #dcd3f2;
+    border-radius: 8px;
+    padding: 12px 15px;
+    transition: var(--transition);
+    box-shadow: inset 0 1px 2px rgba(44, 0, 62, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+    height: auto;
+    color: var(--dark);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+    outline: none;
+}
+
+/* Button styling */
+.btn {
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    box-shadow: 0 4px 8px rgba(142, 68, 173, 0.3);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(108, 52, 131, 0.4);
+    background: linear-gradient(120deg, var(--secondary), var(--primary));
+    color: white;
+}
+
+/* Alert messages */
+.alert {
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: none;
+    background: #f4f0fa;
+    color: var(--dark);
+    box-shadow: 0 2px 5px rgba(108, 52, 131, 0.15);
+    box-sizing: border-box;
+}
+
+/* Error list styling */
+.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    color: #8e2f5c;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+/* Custom checkbox styling */
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.3rem;
+    box-sizing: border-box;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .content {
+        padding: 15px 0;
+    }
+    
+    .card-header {
+        padding: 12px 15px;
+    }
+    
+    .card-title {
+        font-size: 1.3rem;
+    }
+    
+    .col-md-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* Utility classes */
+.mx-auto {
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+
+.text-center {
+    text-align: center !important;
+    color: var(--dark);
+}
+</style>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-dark">
+                    <div class="card-header">
+                        <h3 class="card-title">{{page_title}}</h3>
+                    </div>
+
+                    {% include "main_app/form_template.html" with messages=messages  form=form button_text="Update Profile"%}
+                </div>
+                <!-- /.card -->
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
+
+{% block custom_js %}
+  <script>
+      $(document).ready(function(){
+            var ifNotfied = false;
+          $("#id_password").on("change", function(){
+              if (!ifNotfied){
+                ifNotfied = true;
+                alert("After a successful profile update:\n\nYour session would be terminated\nYou would be required to login again")
+              }
+          })
+      })
+  </script>
+{% endblock custom_js %}
